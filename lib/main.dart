@@ -51,14 +51,22 @@ class DashboardPage extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.white,
         titleSpacing: 18,
-        title: const Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        title: Row(
           children: [
-            Text('FNS RoboConnect',
-                style: TextStyle(fontWeight: FontWeight.w800, color: navy)),
-            Text('BUSINESS COMMUNICATION',
-                style: TextStyle(fontSize: 9, letterSpacing: 1.4,
-                    color: Colors.blueGrey, fontWeight: FontWeight.w700)),
+            Image.asset('assets/fns_logo.jpg', width: 94, height: 40,
+                fit: BoxFit.contain),
+            const SizedBox(width: 9),
+            const Expanded(child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text('FNS RoboConnect',
+                    style: TextStyle(fontWeight: FontWeight.w800, color: navy)),
+                Text('BUSINESS COMMUNICATION',
+                    style: TextStyle(fontSize: 9, letterSpacing: 1.0,
+                        color: Colors.blueGrey, fontWeight: FontWeight.w700)),
+              ],
+            )),
           ],
         ),
         actions: const [
@@ -84,6 +92,14 @@ class DashboardPage extends StatelessWidget {
             child: const Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Container(
+                  padding: const EdgeInsets.all(5),
+                  decoration: BoxDecoration(color: Colors.white,
+                      borderRadius: BorderRadius.circular(10)),
+                  child: Image.asset('assets/fns_logo.jpg', width: 190,
+                      height: 53, fit: BoxFit.contain),
+                ),
+                SizedBox(height: 14),
                 Text('CLOUD COMMUNICATION CONTROL CENTER',
                     style: TextStyle(color: Color(0xFFD7E5FF),
                         fontSize: 10, letterSpacing: 1.2,

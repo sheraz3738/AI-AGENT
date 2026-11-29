@@ -7,7 +7,7 @@
 :root{--navy:#0b1730;--blue:#3478f6;--ink:#17233b;--muted:#71809a;--line:#e7ecf4;--bg:#f4f7fc;--white:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
 .layout{min-height:100vh;display:grid;grid-template-columns:245px 1fr}.side{background:var(--navy);color:white;padding:26px 18px;display:flex;flex-direction:column;gap:28px}
-.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:800}.logo{width:42px;height:42px;border-radius:14px;background:#1e54b7;display:grid;place-items:center;font-size:22px}
+.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:800}.brand-logo{display:block;width:205px;max-width:100%;height:auto;object-fit:contain;background:#fff;border-radius:8px;padding:4px}
 .brand small{display:block;font-size:9px;letter-spacing:1.7px;color:#a8bce0;margin-top:3px}
 .nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#b8c5dc;text-align:left;padding:12px 13px;border-radius:11px;font-size:14px;cursor:pointer}.nav button.active,.nav button:hover{background:#1a2b4c;color:white}.nav span{display:inline-block;width:27px}
 .sidefoot{margin-top:auto;color:#91a3c3;font-size:12px;line-height:1.6}
@@ -24,7 +24,7 @@ main{padding:28px clamp(17px,4vw,48px);max-width:1500px;width:100%;margin:auto}.
 <body>
 <div class="layout">
 <aside class="side">
- <div class="brand"><div class="logo">☎</div><div>FNS RoboConnect<small>BUSINESS COMMUNICATION</small></div></div>
+ <div class="brand"><img class="brand-logo" src="fns_logo.jpg" alt="Original FNS TRADER'S logo"><div>FNS RoboConnect<small>BUSINESS COMMUNICATION</small></div></div>
  <nav class="nav" aria-label="Main navigation">
   <button class="active" data-page="overview"><span>▦</span>Overview</button>
   <button data-page="dialer"><span>↗</span>Campaign Dialer</button>

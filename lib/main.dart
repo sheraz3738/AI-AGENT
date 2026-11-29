@@ -1,165 +1,187 @@
 import 'package:flutter/material.dart';
 
-void main() => runApp(const AiAgentApp());
+void main() => runApp(const RoboConnectApp());
 
-class AiAgentApp extends StatelessWidget {
-  const AiAgentApp({super.key});
+class RoboConnectApp extends StatelessWidget {
+  const RoboConnectApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    const green = Color(0xFF16834A);
+    const blue = Color(0xFF2867D8);
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'AI Agent',
+      title: 'FNS RoboConnect',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: green),
-        scaffoldBackgroundColor: const Color(0xFFF4F8F5),
+        colorScheme: ColorScheme.fromSeed(seedColor: blue),
+        scaffoldBackgroundColor: const Color(0xFFF4F7FC),
         useMaterial3: true,
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Colors.white,
-          foregroundColor: Color(0xFF173B2A),
-          centerTitle: false,
-        ),
       ),
-      home: const AgentHomePage(),
+      home: const DashboardPage(),
     );
   }
 }
 
-class AgentHomePage extends StatelessWidget {
-  const AgentHomePage({super.key});
+class DashboardPage extends StatelessWidget {
+  const DashboardPage({super.key});
 
-  static const green = Color(0xFF16834A);
-  static const dark = Color(0xFF173B2A);
+  static const navy = Color(0xFF101D38);
+  static const blue = Color(0xFF2867D8);
 
   @override
   Widget build(BuildContext context) {
+    final modules = <_Module>[
+      _Module(Icons.campaign_outlined, 'Campaign Dialer',
+          'Outbound campaign workspace'),
+      _Module(Icons.smart_toy_outlined, 'AI Voice Agent',
+          'Female voice · Urdu · Roman Urdu · English'),
+      _Module(Icons.account_tree_outlined, 'IVR System',
+          'Caller menus and call routing'),
+      _Module(Icons.headset_mic_outlined, 'Call Recordings',
+          'Recording library and playback'),
+      _Module(Icons.contacts_outlined, 'Contacts & CRM',
+          'Customer directory and history'),
+      _Module(Icons.analytics_outlined, 'Reports',
+          'Call activity and campaign analytics'),
+      _Module(Icons.business_outlined, 'Business Workspaces',
+          'Separate company accounts'),
+      _Module(Icons.settings_outlined, 'Integrations',
+          'Phone, WhatsApp and AI services'),
+    ];
     return Scaffold(
       appBar: AppBar(
-        title: const Text('AI Agent',
-            style: TextStyle(fontWeight: FontWeight.bold)),
+        backgroundColor: Colors.white,
+        titleSpacing: 18,
+        title: const Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('FNS RoboConnect',
+                style: TextStyle(fontWeight: FontWeight.w800, color: navy)),
+            Text('BUSINESS COMMUNICATION',
+                style: TextStyle(fontSize: 9, letterSpacing: 1.4,
+                    color: Colors.blueGrey, fontWeight: FontWeight.w700)),
+          ],
+        ),
         actions: const [
           Padding(
-            padding: EdgeInsets.only(right: 18),
-            child: Icon(Icons.support_agent, color: green, size: 28),
-          ),
+            padding: EdgeInsets.only(right: 17),
+            child: Icon(Icons.account_circle_outlined, color: blue, size: 29),
+          )
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(18, 18, 18, 28),
+        padding: const EdgeInsets.all(16),
         children: [
           Container(
-            padding: const EdgeInsets.all(22),
+            padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xFF16834A), Color(0xFF0D6337)],
+                colors: [Color(0xFF10264A), Color(0xFF2867D8)],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
-              borderRadius: BorderRadius.circular(24),
+              borderRadius: BorderRadius.circular(20),
             ),
             child: const Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CircleAvatar(
-                  radius: 25,
-                  backgroundColor: Colors.white24,
-                  child: Icon(Icons.headset_mic, color: Colors.white, size: 29),
-                ),
-                SizedBox(height: 16),
-                Text('Aap ki AI Receptionist',
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 23,
+                Text('CLOUD COMMUNICATION CONTROL CENTER',
+                    style: TextStyle(color: Color(0xFFD7E5FF),
+                        fontSize: 10, letterSpacing: 1.2,
                         fontWeight: FontWeight.bold)),
-                SizedBox(height: 7),
-                Text(
-                  'Dono businesses ke customers ki rehnumai ke liye ek assistant.',
-                  style: TextStyle(color: Colors.white, fontSize: 14, height: 1.45),
-                ),
-                SizedBox(height: 14),
-                _StatusPill(
-                  text: 'Setup in progress',
-                  icon: Icons.hourglass_top,
-                ),
+                SizedBox(height: 10),
+                Text('One platform. Every conversation.',
+                    style: TextStyle(color: Colors.white, fontSize: 21,
+                        fontWeight: FontWeight.bold)),
+                SizedBox(height: 8),
+                Text('Manage calls, AI assistance, campaigns and customer communication.',
+                    style: TextStyle(color: Colors.white, height: 1.45)),
+                SizedBox(height: 13),
+                _StatusChip(),
               ],
             ),
           ),
-          const SizedBox(height: 24),
-          const _SectionTitle('Aap ke businesses'),
-          const SizedBox(height: 10),
-          const _BusinessCard(
-            icon: Icons.storefront,
-            title: "FNS TRADER'S",
-            subtitle: 'Customer calls aur maloomat',
-          ),
-          const SizedBox(height: 10),
-          const _BusinessCard(
-            icon: Icons.local_pharmacy,
-            title: 'Sheraz Medical & General Store',
-            subtitle: 'Customer calls aur maloomat',
-          ),
-          const SizedBox(height: 24),
-          const _SectionTitle('AI ki settings'),
-          const SizedBox(height: 10),
-          const _SettingCard(
-            icon: Icons.record_voice_over,
-            title: 'Female voice',
-            subtitle: 'Warm aur professional awaaz',
-          ),
-          const SizedBox(height: 9),
-          const _SettingCard(
-            icon: Icons.translate,
-            title: 'Urdu • Roman Urdu • English',
-            subtitle: 'Customer ki zubaan ke mutabiq guftagu',
-          ),
-          const SizedBox(height: 24),
-          const _SectionTitle('Connection status'),
-          const SizedBox(height: 10),
-          const _ConnectionCard(
-            icon: Icons.phone_in_talk,
-            title: 'Phone call service',
-            detail: 'Abhi connect nahi hai',
-          ),
-          const SizedBox(height: 9),
-          const _ConnectionCard(
-            icon: Icons.chat,
-            title: 'WhatsApp service',
-            detail: 'Abhi connect nahi hai — Normal WhatsApp ko nahi chhera gaya',
+          const SizedBox(height: 22),
+          const Text('Communication tools',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold,
+                  color: navy)),
+          const SizedBox(height: 12),
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: modules.length,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              mainAxisSpacing: 11,
+              crossAxisSpacing: 11,
+              childAspectRatio: 1.15,
+            ),
+            itemBuilder: (context, index) {
+              final item = modules[index];
+              return Card(
+                elevation: 0,
+                color: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  side: const BorderSide(color: Color(0xFFE7ECF4)),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(13),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CircleAvatar(
+                        backgroundColor: const Color(0xFFEDF3FF),
+                        foregroundColor: blue,
+                        child: Icon(item.icon),
+                      ),
+                      const Spacer(),
+                      Text(item.title,
+                          style: const TextStyle(fontWeight: FontWeight.bold,
+                              color: navy, fontSize: 13)),
+                      const SizedBox(height: 4),
+                      Text(item.subtitle,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontSize: 10,
+                              color: Colors.blueGrey, height: 1.3)),
+                    ],
+                  ),
+                ),
+              );
+            },
           ),
           const SizedBox(height: 20),
+          const Text('Business workspaces',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold,
+                  color: navy)),
+          const SizedBox(height: 10),
+          const _BusinessTile(
+            icon: Icons.storefront,
+            name: "FNS TRADER'S",
+          ),
+          const SizedBox(height: 8),
+          const _BusinessTile(
+            icon: Icons.local_pharmacy_outlined,
+            name: 'Sheraz Medical & General Store',
+          ),
+          const SizedBox(height: 16),
           Container(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: const Color(0xFFEAF3ED),
-              borderRadius: BorderRadius.circular(18),
+              color: const Color(0xFFFFF7E8),
+              borderRadius: BorderRadius.circular(13),
+              border: Border.all(color: const Color(0xFFF1E2C2)),
             ),
-            child: const Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Owner contact',
-                    style: TextStyle(
-                        color: dark, fontWeight: FontWeight.bold, fontSize: 15)),
-                SizedBox(height: 6),
-                Row(
-                  children: [
-                    Icon(Icons.phone, color: green, size: 19),
-                    SizedBox(width: 9),
-                    Text('0334-3738405',
-                        style: TextStyle(
-                            color: dark,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 17)),
-                  ],
-                ),
-              ],
+            child: const Text(
+              'Setup preview: live calls, WhatsApp messages and recordings are not active yet. Provider accounts, secure backend configuration, privacy controls and testing are required before launch.',
+              style: TextStyle(fontSize: 11, height: 1.45,
+                  color: Color(0xFF76591F)),
             ),
           ),
           const SizedBox(height: 18),
-          const Text(
-            'Note: Yeh app abhi setup stage mein hai. Live calls tab receive hongi jab Pakistan ke liye phone provider, AI voice service aur secure backend connect karke test kar liye jayen. WhatsApp integration aapki marzi ke baad hi hogi.',
-            textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.black54, height: 1.45, fontSize: 12),
+          const Center(
+            child: Text('FNS RoboConnect · Android companion',
+                style: TextStyle(color: Colors.blueGrey, fontSize: 11)),
           ),
         ],
       ),
@@ -167,126 +189,55 @@ class AgentHomePage extends StatelessWidget {
   }
 }
 
-class _SectionTitle extends StatelessWidget {
-  const _SectionTitle(this.text);
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Text(
-        text,
-        style: const TextStyle(
-            color: AgentHomePage.dark,
-            fontSize: 18,
-            fontWeight: FontWeight.bold),
-      );
-}
-
-class _BusinessCard extends StatelessWidget {
-  const _BusinessCard({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-  });
+class _Module {
+  const _Module(this.icon, this.title, this.subtitle);
   final IconData icon;
   final String title;
   final String subtitle;
-
-  @override
-  Widget build(BuildContext context) => Card(
-        margin: EdgeInsets.zero,
-        elevation: 0,
-        color: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(17)),
-        child: ListTile(
-          contentPadding: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
-          leading: CircleAvatar(
-            backgroundColor: const Color(0xFFE7F4EC),
-            child: Icon(icon, color: AgentHomePage.green),
-          ),
-          title: Text(title,
-              style: const TextStyle(
-                  color: AgentHomePage.dark, fontWeight: FontWeight.w700)),
-          subtitle: Text(subtitle),
-        ),
-      );
 }
 
-class _SettingCard extends StatelessWidget {
-  const _SettingCard({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-  });
-  final IconData icon;
-  final String title;
-  final String subtitle;
-
-  @override
-  Widget build(BuildContext context) => Card(
-        margin: EdgeInsets.zero,
-        elevation: 0,
-        color: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(17)),
-        child: ListTile(
-          leading: Icon(icon, color: AgentHomePage.green, size: 27),
-          title: Text(title,
-              style: const TextStyle(fontWeight: FontWeight.w600)),
-          subtitle: Text(subtitle),
-        ),
-      );
-}
-
-class _ConnectionCard extends StatelessWidget {
-  const _ConnectionCard({
-    required this.icon,
-    required this.title,
-    required this.detail,
-  });
-  final IconData icon;
-  final String title;
-  final String detail;
-
-  @override
-  Widget build(BuildContext context) => Card(
-        margin: EdgeInsets.zero,
-        elevation: 0,
-        color: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(17)),
-        child: ListTile(
-          leading: CircleAvatar(
-            backgroundColor: const Color(0xFFFFF2DD),
-            child: Icon(icon, color: const Color(0xFF9A6500)),
-          ),
-          title: Text(title,
-              style: const TextStyle(fontWeight: FontWeight.w600)),
-          subtitle: Text(detail),
-          trailing: const Icon(Icons.pending_outlined,
-              color: Color(0xFF9A6500)),
-        ),
-      );
-}
-
-class _StatusPill extends StatelessWidget {
-  const _StatusPill({required this.text, required this.icon});
-  final String text;
-  final IconData icon;
+class _StatusChip extends StatelessWidget {
+  const _StatusChip();
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
         decoration: BoxDecoration(
           color: Colors.white24,
           borderRadius: BorderRadius.circular(30),
         ),
-        child: Row(
+        child: const Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, color: Colors.white, size: 15),
-            const SizedBox(width: 7),
-            Text(text,
-                style: const TextStyle(
-                    color: Colors.white, fontWeight: FontWeight.w600)),
+            Icon(Icons.hourglass_top, color: Colors.white, size: 14),
+            SizedBox(width: 7),
+            Text('Development preview',
+                style: TextStyle(color: Colors.white,
+                    fontWeight: FontWeight.w600, fontSize: 11)),
           ],
+        ),
+      );
+}
+
+class _BusinessTile extends StatelessWidget {
+  const _BusinessTile({required this.icon, required this.name});
+  final IconData icon;
+  final String name;
+
+  @override
+  Widget build(BuildContext context) => Card(
+        elevation: 0,
+        color: Colors.white,
+        child: ListTile(
+          leading: CircleAvatar(
+            backgroundColor: const Color(0xFFEDF3FF),
+            foregroundColor: DashboardPage.blue,
+            child: Icon(icon),
+          ),
+          title: Text(name,
+              style: const TextStyle(fontSize: 13,
+                  fontWeight: FontWeight.w700)),
+          trailing: const Icon(Icons.chevron_right, color: Colors.blueGrey),
         ),
       );
 }
